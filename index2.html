@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa do Norte Sampaio · Restaurante e Bar em Hortolândia</title>
+<meta name="description" content="Comida nordestina, cerveja gelada e ambiente familiar em Hortolândia. Veja o cardápio e faça seu pedido pelo WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--hh:64px;--bg:#0d0c0a;--card:#171512;--ink:#f4ede0;--mute:#a99f8e;--line:#2b2620;--green:#d9a441;--sun:#e9bb55;--red:#c63a2f;--on-green:#16120a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+
+
+html{scroll-padding-top:calc(var(--hh) + 8px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.1}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--hh);gap:16px}
+.logo{font:700 22px 'Playfair Display',Georgia,serif;color:var(--green);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+nav{display:flex;gap:2px;flex:1;justify-content:center}nav a{color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:9px;font-weight:500;white-space:nowrap}nav a:hover{background:var(--line)}
+.cartbtn{background:var(--green);color:var(--on-green);border:0;border-radius:99px;padding:0 18px;min-height:44px;font-weight:700;display:flex;gap:8px;align-items:center;flex:none}
+.cartbtn b{background:var(--sun);color:#1c2a22;border-radius:99px;min-width:22px;padding:0 6px;text-align:center}
+.hero{background:radial-gradient(ellipse at 80% 20%,rgba(217,164,65,.28),transparent 55%),radial-gradient(ellipse at 5% 100%,rgba(198,58,47,.16),transparent 50%),#0d0c0a;color:var(--ink);padding:76px 0 68px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;right:-90px;top:50%;margin-top:-170px;width:340px;height:340px;border-radius:50%;border:1px solid var(--green);box-shadow:0 0 0 28px rgba(217,164,65,.06),inset 0 0 80px rgba(217,164,65,.14);opacity:.8}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,8vw,68px);font-weight:700;max-width:14ch}.hero h1 span{color:var(--green)}
+.hero p{max-width:48ch;font-size:18px;margin:16px 0 24px}
+.pill{display:inline-flex;gap:8px;align-items:center;border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px;background:rgba(255,255,255,.18);margin-bottom:18px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#9aa;display:block}
+.pill.on i{background:#4ade80}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;background:var(--sun);color:#1c2a22;border:2px solid var(--sun);border-radius:12px;padding:0 24px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer}.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn.alt{background:transparent;border-color:currentColor;color:inherit}
+.stats{background:var(--card);border-bottom:1px solid var(--line)}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding-top:18px;padding-bottom:18px}
+.stats b{display:block;font:700 26px 'Playfair Display',Georgia,serif;color:var(--green)}
+.stats span{color:var(--mute);font-size:14px}
+.sec{padding:44px 0}
+.sec h2{font-size:clamp(28px,5vw,42px);margin-bottom:6px}.sec h2::after{content:"";display:block;width:56px;height:3px;background:var(--green);margin:12px 0 14px}
+.sub{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.tools{position:sticky;top:var(--hh);z-index:10;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:13px 16px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chip{white-space:nowrap;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:0 16px;min-height:42px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.diet{display:flex;gap:14px;margin-top:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.diet label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.item .row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.item h3{font-size:19px}
+.price{font-weight:700;color:var(--green);white-space:nowrap}
+.item p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 8px;background:var(--sun);color:#1c2a22;font-weight:700;margin-right:4px}
+.add{align-self:flex-start;background:var(--green);color:var(--on-green);border:0;border-radius:10px;padding:0 22px;min-height:44px;font-weight:700}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:44px;height:44px;border-radius:9px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:18px;line-height:1}
+.empty{padding:30px;text-align:center;color:var(--mute);grid-column:1/-1}
+.alt-bg{background:var(--card);border-block:1px solid var(--line)}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px}
+.alt-bg .box{background:var(--bg)}
+.box h3{margin-bottom:8px;font-size:20px}
+.box p{margin:0;color:var(--mute)}
+blockquote{margin:0;font-size:18px}
+blockquote small{display:block;color:var(--mute);font-size:14px;margin-top:8px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+table{width:100%;border-collapse:collapse}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500}
+tr.today td{background:color-mix(in srgb,var(--sun) 28%,transparent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin-bottom:10px}.card .btn{width:100%}.stars{color:var(--green);letter-spacing:3px;margin-bottom:8px}.feats{border-bottom:1px solid var(--line)}.feats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;padding-top:26px;padding-bottom:26px}.feat{display:flex;gap:14px;align-items:center}.feat svg{flex:none;width:48px;height:48px;padding:11px;border:1px solid var(--green);border-radius:50%;stroke:var(--green);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.feat b{display:block}.feat span{color:var(--mute);font-size:14px}.cta{padding:48px 0;background:linear-gradient(90deg,#1a1610,#2e2312);border-top:1px solid var(--line)}.cta .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cta h2{font-size:clamp(24px,4vw,36px)}.cta p{margin:8px 0 0;color:var(--mute)}
+footer{padding:28px 0 90px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer a{color:var(--green)}
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:none}
+.shade.on{display:block}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:31;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column;padding:18px;padding-top:calc(18px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+aside.on{transform:none}
+aside .head{display:flex;justify-content:space-between;align-items:center}
+aside .head button{border:0;background:none;font-size:32px;width:44px;height:44px}
+#lines{flex:1;overflow:auto;margin:10px 0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;color:var(--mute)}
+.total{display:flex;justify-content:space-between;font:700 24px 'Playfair Display',Georgia,serif;margin-bottom:10px}
+.modes{display:flex;gap:6px;margin-bottom:8px}
+.modes label{flex:1;display:flex;align-items:center;justify-content:center;min-height:46px;text-align:center;border:2px solid var(--line);border-radius:10px;padding:0 4px;font-size:14px;font-weight:500;cursor:pointer;background:var(--card)}
+.modes input{position:absolute;opacity:0}
+.modes label:has(input:checked){background:var(--green);border-color:var(--green);color:var(--on-green)}
+.modes label:has(input:focus-visible){outline:3px solid var(--sun)}
+aside textarea,aside input.f{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;margin-bottom:8px}
+aside .btn{width:100%}
+.note{font-size:13px;color:var(--mute);margin:0 0 8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,90px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:40;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;background:#25a244;color:#fff;border-radius:99px;display:inline-flex;align-items:center;min-height:48px;padding:0 20px;font-weight:700;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:640px){:root{--hh:100px}header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:56px 44px;align-items:center;gap:0 10px}.logo{font-size:18px}nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 12px}nav a{padding:8px 12px}.actions .btn{flex:1 1 100%}.hero::after{width:200px;height:200px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#topo">Casa do Norte Sampaio</a>
+  <nav><a href="#cardapio">Cardápio</a><a href="#como">Como pedir</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Horários e local</a></nav>
+  <button class="cartbtn" id="openCart" aria-label="Abrir meu pedido">Meu pedido <b id="count">0</b></button>
+</div></header>
+
+<section class="hero" id="topo"><div class="wrap">
+  <div class="pill" id="status"><i></i><span>Verificando horário…</span></div>
+  <h1>Comida nordestina de verdade, <span>em Hortolândia.</span></h1>
+  <p>Pratos bem temperados, porções generosas, cerveja gelada e um ambiente calmo para ir com a família. Coma aqui, retire na porta ou peça entrega.</p>
+  <div class="actions"><a class="btn" href="#cardapio">Ver cardápio e pedir</a><a class="btn alt" href="#visite">Como chegar</a></div>
+</div></section>
+
+<section class="feats"><div class="wrap"><div class="feat"><svg viewBox="0 0 24 24"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/></svg><div><b>Tempero nordestino</b><span>Pratos saborosos e bem temperados</span></div></div><div class="feat"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><div><b>Porções generosas</b><span>Farto, para matar a fome</span></div></div><div class="feat"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><div><b>Ambiente familiar</b><span>Calmo, limpo e acolhedor</span></div></div><div class="feat"><svg viewBox="0 0 24 24"><path d="M7 4h10l-1 14a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2z"/><path d="M7.5 9h9"/></svg><div><b>Cerveja trincando</b><span>Gelada, para acompanhar</span></div></div></div></section>
+
+<section class="stats"><div class="wrap">
+  <div><b>★ 4,4</b><span>597 avaliações no Google</span></div>
+  <div><b>R$ 40–60</b><span>por pessoa</span></div>
+  <div><b>3 jeitos</b><span>de comer: no local, retirada e entrega</span></div>
+  <div><b>(19) 99245-5508</b><span>WhatsApp do restaurante</span></div>
+</div></section>
+
+<main>
+<section class="sec"><div class="wrap">
+  <h2>Os mais pedidos</h2>
+  <p class="sub">Os pratos que os clientes mais escolhem na casa.</p>
+  <div class="grid" id="hot"></div>
+</div></section>
+
+<section class="sec alt-bg" id="cardapio"><div class="wrap">
+  <h2>Cardápio completo</h2>
+  <p class="sub">Escolha uma categoria, busque pelo nome e toque em “Adicionar” para montar seu pedido.</p>
+  <div class="tools">
+    <input class="search" id="q" type="search" placeholder="Buscar prato, ex.: feijoada" aria-label="Buscar no cardápio">
+    <div class="chips" id="chips" role="group" aria-label="Categorias"></div>
+    <div class="diet"><label><input type="checkbox" id="fVeg"> Só vegetarianos</label><label><input type="checkbox" id="fPop"> Só os mais pedidos</label></div>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+</div></section>
+
+<section class="sec" id="como"><div class="wrap">
+  <h2>Como pedir</h2>
+  <p class="sub">Três formas de aproveitar a comida da casa.</p>
+  <div class="steps">
+    <div class="box"><h3>Comer no local</h3><p>Venha à R. Cuba, 440 e escolha uma mesa. Dá para montar o pedido aqui antes e mostrar no balcão.</p></div>
+    <div class="box"><h3>Retirada na porta</h3><p>Monte o pedido, envie pelo WhatsApp e busque quando estiver pronto, sem esperar na fila.</p></div>
+    <div class="box"><h3>Entrega</h3><p>Escolha “Entrega” no pedido e informe o endereço. A taxa e o prazo são combinados pelo WhatsApp.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt-bg" id="avaliacoes"><div class="wrap">
+  <h2>O que os clientes dizem</h2>
+  <p class="sub">Quem frequenta destaca o tempero, as porções generosas, o ambiente familiar e os preços acessíveis.</p>
+  <div class="steps">
+    <div class="box"><div class="stars">★★★★★</div><blockquote>“Comidas típicas, boa cachaça, cerveja trincando e preços acessíveis!”<small>Cliente, Google Maps</small></blockquote></div>
+    <div class="box"><div class="stars">★★★★★</div><blockquote>“Ambiente gostoso, calmo, limpo, super recomendo!”<small>Cliente, Google Maps</small></blockquote></div>
+    <div class="box"><h3>★ 4,4 de 5</h3><p>Nota média em 597 avaliações no Google Maps.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="visite"><div class="wrap">
+  <h2>Horários e localização</h2>
+  <p class="sub">Estamos em Hortolândia, no Jardim Santa Clara do Lago I.</p>
+  <div class="two">
+    <div class="card"><h3>Horário de funcionamento</h3><table id="hours"></table></div>
+    <div class="card"><h3>Endereço e contato</h3>
+      <p>R. Cuba, 440<br>Jardim Santa Clara do Lago I<br>Hortolândia, SP · 13186-380</p>
+      <p>Telefone e WhatsApp: <b>(19) 99245-5508</b></p>
+      <p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Casa+Do+Norte+Sampaio+R.+Cuba+440+Hortol%C3%A2ndia" target="_blank" rel="noopener">Abrir rota no Google Maps</a></p>
+      <p><a class="btn alt" style="margin:0;color:var(--green)" href="https://wa.me/5519992455508" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
+    </div>
+  </div>
+</div></section>
+<section class="cta"><div class="wrap"><div><h2>Pronto para uma refeição deliciosa?</h2><p>Monte seu pedido e envie pelo WhatsApp, ou venha nos visitar na R. Cuba, 440.</p></div><a class="btn" href="#cardapio">Fazer meu pedido</a></div></section>
+</main>
+<footer><div class="wrap">Casa do Norte Sampaio · Restaurante e Bar · R. Cuba, 440, Hortolândia, SP · (19) 99245-5508</div></footer>
+
+<a class="wa" href="https://wa.me/5519992455508" target="_blank" rel="noopener">WhatsApp</a>
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Meu pedido" aria-hidden="true">
+  <div class="head"><h2>Meu pedido</h2><button id="closeCart" aria-label="Fechar">×</button></div>
+  <div id="lines"></div>
+  <div class="total"><span>Total</span><span id="total">R$ 0,00</span></div>
+  <div class="modes" role="radiogroup" aria-label="Como você quer receber">
+    <label><input type="radio" name="mode" value="Comer no local" checked>No local</label>
+    <label><input type="radio" name="mode" value="Retirada na porta">Retirada</label>
+    <label><input type="radio" name="mode" value="Entrega">Entrega</label>
+  </div>
+  <input class="f" id="name" placeholder="Seu nome" aria-label="Seu nome">
+  <input class="f" id="addr" placeholder="Endereço de entrega" aria-label="Endereço de entrega" hidden>
+  <textarea id="note" rows="2" placeholder="Observações (ex.: sem pimenta)" aria-label="Observações"></textarea>
+  <p class="note">Taxa de entrega e prazo são confirmados pelo restaurante no WhatsApp.</p>
+  <a class="btn" id="send" href="#">Enviar pedido pelo WhatsApp</a>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* Número do restaurante e cardápio. ATENÇÃO: os preços e a maior parte dos pratos são exemplos, troque pelos reais. */
+var WHATS="5519992455508";
+var MENU=[
+ {n:"Baião de dois",c:"Pratos nordestinos",p:44.9,d:"Arroz, feijão-de-corda, queijo coalho e carne seca. Um dos favoritos da casa.",pop:1},
+ {n:"Feijoada",c:"Pratos nordestinos",p:49.9,d:"Feijoada completa, com arroz, couve e farofa."},
+ {n:"Chic-Chic",c:"Pratos nordestinos",p:68.9,d:"Prato típico nordestino, farto e bem temperado."},
+ {n:"Escondidinho de carne seca",c:"Pratos nordestinos",p:46.9,d:"Purê de mandioca gratinado com carne seca desfiada."},
+ {n:"Bife de chorizo na pedra",c:"Carnes",p:79.9,d:"Bife grelhado servido na pedra quente, com acompanhamentos."},
+ {n:"Carne de sol com mandioca",c:"Carnes",p:62.9,d:"Carne de sol macia, acebolada, com mandioca cozida."},
+ {n:"Jabá com mandioca (meia porção)",c:"Porções",p:42.9,d:"Jabá dessalgado e macio, com mandioca. Boa para dividir.",pop:1},
+ {n:"Queijo coalho na brasa",c:"Porções",p:32.9,d:"Espetinhos de queijo coalho com melaço.",v:1},
+ {n:"Batata frita",c:"Porções",p:29.9,d:"Porção crocante para acompanhar a cerveja.",v:1},
+ {n:"Mandioca frita",c:"Porções",p:28.9,d:"Crocante por fora e macia por dentro.",v:1},
+ {n:"Arroz, farofa e vinagrete",c:"Acompanhamentos",p:16.9,d:"Acompanhamento extra para qualquer prato.",v:1},
+ {n:"Salada da casa",c:"Acompanhamentos",p:18.9,d:"Folhas, tomate, cebola e tempero da casa.",v:1},
+ {n:"Cerveja gelada 600 ml",c:"Bebidas",p:14.9,d:"Trincando, para acompanhar a refeição."},
+ {n:"Dose de cachaça",c:"Bebidas",p:9.9,d:"Consulte os rótulos disponíveis."},
+ {n:"Suco natural",c:"Bebidas",p:10.9,d:"Consulte os sabores do dia.",v:1},
+ {n:"Refrigerante lata",c:"Bebidas",p:6.9,d:"Lata 350 ml.",v:1}
+];
+/* Horários: [abre, fecha] em minutos. 0 = domingo */
+var A=[[660,870]],B=[[660,840],[1080,1260]];
+var H=[A,B,B,B,B,B,A],DN=["Domingo","Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado"];
+var cats=["Todos"].concat(MENU.map(function(i){return i.c}).filter(function(c,i,a){return a.indexOf(c)===i}));
+var cat="Todos",cart={};
+var $=function(id){return document.getElementById(id)};
+var money=function(v){return "R$ "+v.toFixed(2).replace(".",",")};
+var hm=function(m){return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+
+function nowSP(){var o={};new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
+ return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday),m:(+o.hour%24)*60+ +o.minute}}
+function hours(){
+  var n=nowSP(),open=null,next=null,k,j,r;
+  H[n.d].forEach(function(r){if(n.m>=r[0]&&n.m<r[1])open=r});
+  for(k=0;k<8&&!next;k++){var d=(n.d+k)%7;for(j=0;j<H[d].length;j++){r=H[d][j];if(k>0||r[0]>n.m){next={k:k,d:d,t:r[0]};break}}}
+  var s=$("status");s.className="pill"+(open?" on":"");
+  s.lastChild.textContent=open?"Aberto agora · fecha às "+hm(open[1]):"Fechado agora · abre "+(next.k===0?"hoje":next.k===1?"amanhã":DN[next.d].toLowerCase())+" às "+hm(next.t);
+  $("hours").innerHTML=DN.map(function(nm,d){return '<tr'+(d===n.d?' class="today"':'')+'><td>'+nm+'</td><td>'+H[d].map(function(r){return hm(r[0])+"–"+hm(r[1])}).join("<br>")+'</td></tr>'}).join("");
+}
+function chips(){$("chips").innerHTML=cats.map(function(c){return '<button class="chip" aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("")}
+function item(i){
+  var k=MENU.indexOf(i),n=cart[k]||0;
+  var tags=(i.pop?'<span class="tag">Mais pedido</span>':'')+(i.v?'<span class="tag">Vegetariano</span>':'');
+  var act=n?'<div class="qty"><button data-m="'+k+'" aria-label="Diminuir '+i.n+'">−</button><b>'+n+'</b><button data-p="'+k+'" aria-label="Aumentar '+i.n+'">+</button></div>':'<button class="add" data-p="'+k+'">Adicionar</button>';
+  return '<article class="item"><div class="row"><h3>'+i.n+'</h3><span class="price">'+money(i.p)+'</span></div><div>'+tags+'</div><p>'+i.d+'</p>'+act+'</article>'}
+function render(){
+  var q=$("q").value.trim().toLowerCase(),v=$("fVeg").checked,pp=$("fPop").checked;
+  var list=MENU.filter(function(i){return (cat==="Todos"||i.c===cat)&&(!v||i.v)&&(!pp||i.pop)&&(!q||(i.n+" "+i.d).toLowerCase().indexOf(q)>-1)});
+  $("grid").innerHTML=list.length?list.map(item).join(""):'<div class="empty">Nenhum prato encontrado. Tente outra palavra ou limpe os filtros.</div>';
+  $("hot").innerHTML=MENU.filter(function(i){return i.pop}).map(item).join("");
+}
+function mode(){return document.querySelector('input[name=mode]:checked').value}
+function drawCart(){
+  var ks=Object.keys(cart),tot=0,cnt=0;
+  $("lines").innerHTML=ks.length?ks.map(function(k){var i=MENU[k],n=cart[k];tot+=i.p*n;cnt+=n;
+    return '<div class="line"><div>'+i.n+'<small>'+money(i.p)+' cada</small></div><div class="qty"><button data-m="'+k+'" aria-label="Diminuir">−</button><b>'+n+'</b><button data-p="'+k+'" aria-label="Aumentar">+</button></div></div>'}).join("")
+   :'<p class="sub">Seu pedido está vazio. Escolha um prato no cardápio.</p>';
+  $("count").textContent=cnt;$("total").textContent=money(tot);
+  $("addr").hidden=mode()!=="Entrega";
+  var msg="Olá! Gostaria de fazer um pedido na Casa do Norte Sampaio:\n"+ks.map(function(k){return cart[k]+"x "+MENU[k].n}).join("\n")+"\nTotal dos itens: "+money(tot)+"\nTipo: "+mode();
+  if(mode()==="Entrega"&&$("addr").value)msg+="\nEndereço: "+$("addr").value;
+  if($("name").value)msg+="\nNome: "+$("name").value;
+  if($("note").value)msg+="\nObs.: "+$("note").value;
+  $("send").href=ks.length?"https://wa.me/"+WHATS+"?text="+encodeURIComponent(msg):"#";
+  $("send").target=ks.length?"_blank":"";$("send").style.opacity=ks.length?1:.5;
+}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},1600)}
+function change(k,d){cart[k]=(cart[k]||0)+d;if(cart[k]<=0)delete cart[k];if(d>0)toast(MENU[k].n+" adicionado");render();drawCart()}
+function panel(on){$("cart").classList.toggle("on",on);$("shade").classList.toggle("on",on);$("cart").setAttribute("aria-hidden",!on)}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("button,a");if(!t)return;
+  if(t.dataset.p!==undefined)change(t.dataset.p,1);
+  else if(t.dataset.m!==undefined)change(t.dataset.m,-1);
+  else if(t.dataset.c){cat=t.dataset.c;chips();render()}
+  else if(t.id==="send"&&t.getAttribute("href")==="#"){e.preventDefault();toast("Adicione um prato primeiro")}
+});
+$("openCart").onclick=function(){panel(true)};
+$("closeCart").onclick=$("shade").onclick=function(){panel(false)};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")panel(false)});
+["q","fVeg","fPop"].forEach(function(id){$(id).addEventListener("input",render)});
+["name","note","addr"].forEach(function(id){$(id).addEventListener("input",drawCart)});
+document.querySelectorAll("input[name=mode]").forEach(function(r){r.addEventListener("change",drawCart)});
+chips();render();drawCart();hours();setInterval(hours,60000);
+</script>
+</body>
+</html>
